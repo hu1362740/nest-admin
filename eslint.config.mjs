@@ -6,7 +6,12 @@ export default antfu({
     quotes: 'single',
   },
   typescript: true,
-  ignores: ['public/**', 'deploy/**', 'logs/**'],
+  ignores: [
+    'public/**',
+    'deploy/**',
+    'logs/**',
+    'trae-doc/**',
+  ],
 }, {
   rules: {
     // Nest 依赖注入读取 emitDecoratorMetadata 生成的运行时类型，改成 import type 会让注入失效
