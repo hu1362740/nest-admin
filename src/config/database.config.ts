@@ -45,6 +45,9 @@ export function buildDataSourceOptions(source: Record<string, unknown> = process
     logging: env.DB_LOGGING,
     entities: ['dist/modules/**/*.entity.js'],
     migrations: ['dist/migrations/*.js'],
+    // 订阅者：实体生命周期事件监听器（beforeInsert / afterUpdate 等），
+    // 通配符 ** 匹配任意层级子目录，*.subscriber.js 匹配所有以 .subscriber.js 结尾的编译产物；
+    // 目前项目暂无订阅者文件，属预留插槽，新建 xxx.subscriber.ts 并用 @EventSubscriber() 装饰即可自动注册
     subscribers: ['dist/modules/**/*.subscriber.js'],
   }
 }
